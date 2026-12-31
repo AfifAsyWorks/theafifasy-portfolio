@@ -1,5 +1,7 @@
 
 ---
+import { getCollection } from "astro:content";
+
 const expertise = [
   {
     code: "WMS",
@@ -66,6 +68,13 @@ const pillars = [
   },
 ];
 
+const latestArticles = (await getCollection("articles"))
+  .filter((article) => !article.data.draft)
+  .sort(
+    (a, b) =>
+      b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  )
+  .slice(0, 3);
 const year = new Date().getFullYear();
 ---
 
@@ -430,6 +439,63 @@ const year = new Date().getFullYear();
               <span>↗</span>
             </div>
           </div>
+        </div>
+                <div class="container latest-articles">
+          <div class="latest-articles-heading">
+            <div>
+              <p class="section-label">LATEST PUBLICATIONS</p>
+              <h3>Fresh from my <span>knowledge hub.</span></h3>
+            </div>
+
+            <a class="text-link" href="/articles/">
+              View all articles ↗
+            </a>
+          </div>
+
+          {latestArticles.length > 0 ? (
+            <div class="latest-articles-grid">
+              {latestArticles.map((article, index) => (
+                <article class="latest-article-card">
+                  <div class="latest-article-top">
+                    <span>ARTICLE / 0{index + 1}</span>
+                    <span>↗</span>
+                  </div>
+
+                  <p class="latest-article-category">
+                    {article.data.category}
+                  </p>
+
+                  <h3>
+                    <a href={`/articles/${article.id}/`}>
+                      {article.data.title}
+                    </a>
+                  </h3>
+
+                  <p class="latest-article-description">
+                    {article.data.description}
+                  </p>
+
+                  <div class="latest-article-bottom">
+                    <time datetime={article.data.pubDate.toISOString()}>
+                      {article.data.pubDate.toLocaleDateString("en-MY", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric",
+                      })}
+                    </time>
+
+                    <a href={`/articles/${article.id}/`}>
+                      Read article →
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p class="no-articles">
+              New articles and insights are coming soon.
+            </p>
+          )}
         </div>
       </section>
 
@@ -1360,6 +1426,138 @@ const year = new Date().getFullYear();
     .footer-content {
       flex-direction: column;
       align-items: flex-start;
+    }
+  }
+    /* LATEST ARTICLES */
+
+  .latest-articles {
+    margin-top: 75px;
+    padding-top: 45px;
+    border-top: 1px solid var(--border);
+  }
+
+  .latest-articles-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 25px;
+    margin-bottom: 30px;
+  }
+
+  .latest-articles-heading h3 {
+    margin: 10px 0 0;
+    font-size: clamp(24px, 3vw, 32px);
+  }
+
+  .latest-articles-heading h3 span {
+    color: var(--orange);
+  }
+
+  .latest-articles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .latest-article-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 270px;
+    padding: 24px;
+    background: white;
+    border: 1px solid var(--border);
+    transition: .2s ease;
+  }
+
+  .latest-article-card:hover {
+    border-color: var(--orange);
+    transform: translateY(-4px);
+  }
+
+  .latest-article-top {
+    display: flex;
+    justify-content: space-between;
+    color: var(--grey);
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .latest-article-top span:last-child {
+    color: var(--orange);
+    font-size: 16px;
+  }
+
+  .latest-article-category {
+    margin: 25px 0 8px;
+    color: var(--orange);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .latest-article-card h3 {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.35;
+  }
+
+  .latest-article-card h3 a:hover {
+    color: var(--orange);
+  }
+
+  .latest-article-description {
+    color: var(--grey);
+    font-size: 12px;
+  }
+
+  .latest-article-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .latest-article-bottom time {
+    color: var(--grey);
+    font-size: 10px;
+  }
+
+  .latest-article-bottom a {
+    color: var(--dark);
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .latest-article-bottom a:hover {
+    color: var(--orange);
+  }
+
+  .no-articles {
+    color: var(--grey);
+    font-size: 13px;
+  }
+
+  @media (max-width: 950px) {
+    .latest-articles-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 700px) {
+    .latest-articles-heading {
+      display: block;
+    }
+
+    .latest-articles-heading > a {
+      margin-top: 15px;
+    }
+
+    .latest-articles-grid {
+      grid-template-columns: 1fr;
     }
   }
 </style>
