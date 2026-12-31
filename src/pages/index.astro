@@ -1,1582 +1,326 @@
-
 ---
+import MainLayout from "../layouts/MainLayout.astro";
 import { getCollection } from "astro:content";
-
-const expertise = [
-  {
-    code: "WMS",
-    number: "01",
-    title: "Warehouse Management Systems",
-    description:
-      "Exploring warehouse processes, inventory management, operational workflows and the software behind efficient warehouse operations.",
-  },
-  {
-    code: "WES",
-    number: "02",
-    title: "Warehouse Execution Systems",
-    description:
-      "Understanding the connection between warehouse operations, automation equipment and intelligent execution.",
-  },
-  {
-    code: "WCS",
-    number: "03",
-    title: "Warehouse Control Systems",
-    description:
-      "Exploring automation control, material flow, equipment coordination and system communication.",
-  },
-  {
-    code: "INT",
-    number: "04",
-    title: "System Integration",
-    description:
-      "Connecting enterprise systems, warehouse applications, automation platforms and host interfaces.",
-  },
-];
-
-const pillars = [
-  {
-    number: "01",
-    title: "Career & Experience",
-    description:
-      "My professional journey, project management experience, lessons learned and continuous career development.",
-    link: "#career",
-    label: "Explore my journey",
-  },
-  {
-    number: "02",
-    title: "Warehouse Automation",
-    description:
-      "A growing portfolio of knowledge and projects in warehouse management, execution, control and integration.",
-    link: "#portfolio",
-    label: "Explore my expertise",
-  },
-  {
-    number: "03",
-    title: "Knowledge & Insights",
-    description:
-      "Technical articles, personal perspectives, ideas and lessons from the world of technology and supply chain.",
-    link: "#knowledge",
-    label: "Discover insights",
-  },
-  {
-    number: "04",
-    title: "Life Beyond Work",
-    description:
-      "Personal interests, new experiences, wellbeing and the importance of making time for life outside work.",
-    link: "#life",
-    label: "A little about my life",
-  },
-];
 
 const latestArticles = (await getCollection("articles"))
   .filter((article) => !article.data.draft)
-  .sort(
-    (a, b) =>
-      b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-  )
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
-const year = new Date().getFullYear();
+
+const sections = [
+  {
+    number: "01",
+    title: "About",
+    description: "The person, purpose and story behind TheAfifAsy.",
+    link: "/about/",
+  },
+  {
+    number: "02",
+    title: "Career",
+    description: "My professional journey and experience.",
+    link: "/career/",
+  },
+  {
+    number: "03",
+    title: "Portfolio",
+    description: "Warehouse systems, automation and integration.",
+    link: "/portfolio/",
+  },
+  {
+    number: "04",
+    title: "Life",
+    description: "Personal growth and life beyond work.",
+    link: "/life/",
+  },
+];
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="TheAfifAsy — A personal digital portfolio exploring career development, warehouse automation, supply chain technology, knowledge and life."
-    />
-    <meta name="theme-color" content="#101a29" />
-    <title>TheAfifAsy | Connecting Technology with Warehouse Intelligence</title>
-  </head>
+<MainLayout>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">WELCOME TO THEAFIFASY</span>
 
-  <body>
-    <header class="site-header">
-      <div class="container navigation">
-        <a class="brand" href="#home">
-          <span class="brand-mark">A.</span>
-          <span class="brand-name">THEAFIFASY<span>.</span></span>
-        </a>
+      <h1>
+        Connecting Technology with
+        <span>Warehouse Intelligence.</span>
+      </h1>
 
-        <button
-          class="menu-toggle"
-          aria-label="Toggle navigation"
-          aria-expanded="false"
-          aria-controls="main-menu"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+      <p>
+        Exploring the intersection of warehouse automation,
+        supply chain technology, professional growth and life.
+      </p>
 
-        <nav id="main-menu" class="nav-links">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#career">Career</a>
-          <a href="#portfolio">Portfolio</a>
-          <a href="#knowledge">Knowledge</a>
-          <a href="#life">Life</a>
-          <a class="nav-contact" href="#contact">Let's Connect ↗</a>
-        </nav>
+      <div class="hero-actions">
+        <a class="primary-button" href="/about/">Discover My Journey ↗</a>
+        <a class="secondary-button" href="/portfolio/">Explore Portfolio</a>
       </div>
-    </header>
+    </div>
+  </section>
 
-    <main>
-      <!-- HERO -->
-      <section class="hero" id="home">
-        <div class="container hero-layout">
-          <div class="hero-content">
-            <div class="eyebrow">
-              <span class="status-dot"></span>
-              PERSONAL DIGITAL PORTFOLIO
-            </div>
+  <section class="explore">
+    <div class="container">
+      <span class="section-label">EXPLORE</span>
+      <h2>A little about <span>what you'll find here.</span></h2>
 
-            <p class="hero-greeting">Hello, welcome to my digital space.</p>
-
-            <h1>
-              Connecting Technology
-              <span>with Warehouse Intelligence.</span>
-            </h1>
-
-            <p class="hero-description">
-              A space to document my professional journey, explore warehouse
-              and supply chain automation, share knowledge and appreciate
-              everything beyond work.
-            </p>
-
-            <div class="hero-actions">
-              <a class="button button-primary" href="#about">
-                Discover My Journey ↗
-              </a>
-              <a class="button button-secondary" href="#portfolio">
-                Explore Portfolio
-              </a>
-            </div>
-
-            <div class="hero-footnote">
-              <span>CAREER</span>
-              <span>TECHNOLOGY</span>
-              <span>LIFE</span>
-            </div>
-          </div>
-
-          <div class="hero-visual">
-            <div class="visual-topline">
-              <span>WAREHOUSE INTELLIGENCE</span>
-              <span>/// 001</span>
-            </div>
-
-            <div class="architecture">
-              <div class="architecture-label">SYSTEM ARCHITECTURE</div>
-
-              <div class="system-box system-host">
-                <span>01 / ENTERPRISE</span>
-                <strong>HOST SYSTEM</strong>
-                <small>ERP · Business Applications</small>
-              </div>
-
-              <div class="connection">
-                <span>↕</span>
-                <small>DATA INTEGRATION</small>
-              </div>
-
-              <div class="system-box system-wms">
-                <span>02 / MANAGEMENT</span>
-                <strong>WMS</strong>
-                <small>Warehouse Management</small>
-              </div>
-
-              <div class="connection">
-                <span>↕</span>
-                <small>EXECUTION & CONTROL</small>
-              </div>
-
-              <div class="system-row">
-                <div class="system-box">
-                  <span>03 / EXECUTION</span>
-                  <strong>WES</strong>
-                  <small>Operations</small>
-                </div>
-                <div class="system-box">
-                  <span>04 / CONTROL</span>
-                  <strong>WCS</strong>
-                  <small>Automation</small>
-                </div>
-              </div>
-
-              <div class="architecture-bottom">
-                <span class="orange-line"></span>
-                <span>FROM DIGITAL SYSTEMS TO PHYSICAL OPERATIONS</span>
-              </div>
-            </div>
-
-            <div class="visual-bottomline">
-              <span>TECHNOLOGY</span>
-              <span>OPERATIONS</span>
-              <span>INTEGRATION</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-background-text">WAREHOUSE / AUTOMATION / TECHNOLOGY</div>
-      </section>
-
-      <!-- INTRODUCTION -->
-      <section class="intro-section" id="about">
-        <div class="container intro-layout">
-          <div>
-            <p class="section-label">01 / ABOUT ME</p>
-            <h2>
-              More than a job.
-              <span>A continuous journey.</span>
-            </h2>
-          </div>
-
-          <div class="intro-copy">
-            <p>
-              I'm a software project management professional working in the
-              warehouse automation industry, with an interest in how
-              technology transforms warehouse operations and supply chains.
-            </p>
-
-            <p>
-              This website is my personal space to share professional
-              experiences, explore technical topics, document ideas and
-              continue learning along the way.
-            </p>
-
-            <p>
-              Beyond professional development, I believe in making time
-              for personal interests, meaningful experiences and a balanced
-              life.
-            </p>
-
-            <a class="text-link" href="#career">More about my journey ↗</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- FOUR PILLARS -->
-      <section class="pillars-section">
-        <div class="container">
-          <div class="section-heading">
-            <div>
-              <p class="section-label">02 / MY DIGITAL SPACE</p>
-              <h2>Four dimensions.<br /><span>One journey.</span></h2>
-            </div>
-            <p>
-              Different aspects of my professional and personal journey,
-              brought together in one place.
-            </p>
-          </div>
-
-          <div class="pillar-grid">
-            {pillars.map((pillar) => (
-              <article class="pillar-card">
-                <span class="pillar-number">{pillar.number}</span>
-                <div class="pillar-line"></div>
-                <h3>{pillar.title}</h3>
-                <p>{pillar.description}</p>
-                <a href={pillar.link}>{pillar.label} ↗</a>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <!-- CAREER -->
-      <section class="career-section" id="career">
-        <div class="container career-layout">
-          <div class="career-heading">
-            <p class="section-label">03 / PROFESSIONAL JOURNEY</p>
-            <h2>
-              Building experience.
-              <span>Growing with technology.</span>
-            </h2>
-            <p>
-              Every project, challenge and collaboration is an opportunity
-              to learn and become better.
-            </p>
-            <a class="text-link" href="#contact">Connect professionally ↗</a>
-          </div>
-
-          <div class="career-panel">
-            <div class="career-item">
-              <span class="career-index">01</span>
-              <div>
-                <h3>Software Project Management</h3>
-                <p>
-                  Project coordination, stakeholder collaboration,
-                  requirements, delivery and implementation.
-                </p>
-              </div>
-            </div>
-
-            <div class="career-item">
-              <span class="career-index">02</span>
-              <div>
-                <h3>Warehouse Automation</h3>
-                <p>
-                  Understanding the relationship between warehouse
-                  operations, software systems and automation technology.
-                </p>
-              </div>
-            </div>
-
-            <div class="career-item">
-              <span class="career-index">03</span>
-              <div>
-                <h3>Continuous Development</h3>
-                <p>
-                  Expanding technical knowledge, developing new skills
-                  and exploring better ways to solve problems.
-                </p>
-              </div>
-            </div>
-
-            <div class="career-note">
-              <span>MY APPROACH</span>
-              Learn. Apply. Improve. Share.
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- PORTFOLIO -->
-      <section class="portfolio-section" id="portfolio">
-        <div class="container">
-          <div class="section-heading">
-            <div>
-              <p class="section-label">04 / TECHNICAL PORTFOLIO</p>
-              <h2>Warehouse & Supply Chain <span>Automation.</span></h2>
-            </div>
-            <p>
-              Exploring the technologies, systems and integrations
-              that connect modern warehouse operations.
-            </p>
-          </div>
-
-          <div class="expertise-grid">
-            {expertise.map((item) => (
-              <article class="expertise-card">
-                <div class="expertise-top">
-                  <span>{item.number} / EXPERTISE</span>
-                  <span class="expertise-code">{item.code}</span>
-                </div>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-                <div class="expertise-bottom">
-                  <span>WAREHOUSE TECHNOLOGY</span>
-                  <span>↗</span>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div class="portfolio-note">
-            <span class="note-icon">i</span>
-            <p>
-              This portfolio focuses on professional knowledge, personal
-              projects and general industry insights. Confidential
-              employer information and proprietary project details
-              remain private.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- KNOWLEDGE -->
-      <section class="knowledge-section" id="knowledge">
-        <div class="container knowledge-layout">
-          <div>
-            <p class="section-label">05 / KNOWLEDGE & INSIGHTS</p>
-            <h2>
-              Learn something.
-              <span>Share something.</span>
-            </h2>
-            <p class="knowledge-description">
-              A growing collection of thoughts, technical explorations,
-              lessons and perspectives from the world of warehouse
-              automation and technology.
-            </p>
-            <a class="button button-primary" href="mailto:hello@theafifasy.com?subject=Knowledge%20Hub">
-              Discuss an Idea ↗
-            </a>
-          </div>
-
-          <div class="knowledge-topics">
-            <div class="topic-item">
-              <span>01</span>
-              <div>
-                <h3>Technical Exploration</h3>
-                <p>Systems, architecture and integration.</p>
-              </div>
-              <span>↗</span>
-            </div>
-            <div class="topic-item">
-              <span>02</span>
-              <div>
-                <h3>Industry Perspectives</h3>
-                <p>Automation, logistics and supply chains.</p>
-              </div>
-              <span>↗</span>
-            </div>
-            <div class="topic-item">
-              <span>03</span>
-              <div>
-                <h3>Lessons & Reflections</h3>
-                <p>Experiences, learning and professional growth.</p>
-              </div>
-              <span>↗</span>
-            </div>
-            <div class="topic-item">
-              <span>04</span>
-              <div>
-                <h3>Ideas & Experiments</h3>
-                <p>Exploring possibilities and new approaches.</p>
-              </div>
-              <span>↗</span>
-            </div>
-          </div>
-        </div>
-                <div class="container latest-articles">
-          <div class="latest-articles-heading">
-            <div>
-              <p class="section-label">LATEST PUBLICATIONS</p>
-              <h3>Fresh from my <span>knowledge hub.</span></h3>
-            </div>
-
-            <a class="text-link" href="/articles/">
-              View all articles ↗
-            </a>
-          </div>
-
-          {latestArticles.length > 0 ? (
-            <div class="latest-articles-grid">
-              {latestArticles.map((article, index) => (
-                <article class="latest-article-card">
-                  <div class="latest-article-top">
-                    <span>ARTICLE / 0{index + 1}</span>
-                    <span>↗</span>
-                  </div>
-
-                  <p class="latest-article-category">
-                    {article.data.category}
-                  </p>
-
-                  <h3>
-                    <a href={`/articles/${article.id}/`}>
-                      {article.data.title}
-                    </a>
-                  </h3>
-
-                  <p class="latest-article-description">
-                    {article.data.description}
-                  </p>
-
-                  <div class="latest-article-bottom">
-                    <time datetime={article.data.pubDate.toISOString()}>
-                      {article.data.pubDate.toLocaleDateString("en-MY", {
-                        day: "numeric",
-                        month: "short",
-                        year: "numeric",
-                      })}
-                    </time>
-
-                    <a href={`/articles/${article.id}/`}>
-                      Read article →
-                    </a>
-                  </div>
-                </article>
-              ))}
-            </div>
-          ) : (
-            <p class="no-articles">
-              New articles and insights are coming soon.
-            </p>
-          )}
-        </div>
-      </section>
-
-      <!-- LIFE -->
-      <section class="life-section" id="life">
-        <div class="container life-layout">
-          <div class="life-content">
-            <p class="section-label">06 / LIFE BEYOND WORK</p>
-            <h2>
-              A career is important.
-              <span>So is living.</span>
-            </h2>
-            <p>
-              Growth isn't only measured by professional achievements.
-              It is also about health, relationships, personal interests,
-              experiences and the time we make for ourselves.
-            </p>
-            <p>
-              This is a reminder to keep exploring, stay curious and
-              appreciate the journey beyond the workplace.
-            </p>
-          </div>
-
-          <div class="life-visual">
-            <div class="life-visual-inner">
-              <span>WORK / LIFE</span>
-              <strong>Find your<br />own balance.</strong>
-              <div class="life-symbol">↗</div>
-              <small>GROW WITH PURPOSE. LIVE WITH MEANING.</small>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- CONTACT -->
-      <section class="contact-section" id="contact">
-        <div class="container contact-layout">
-          <div>
-            <p class="section-label">07 / LET'S CONNECT</p>
-            <h2>
-              Good things start
-              <span>with a conversation.</span>
-            </h2>
-            <p>
-              Open to connecting with professionals, exchanging ideas,
-              sharing knowledge and exploring meaningful opportunities.
-            </p>
-          </div>
-
-          <div class="contact-card">
-            <span>HAVE AN IDEA OR WANT TO CONNECT?</span>
-            <a class="contact-email" href="mailto:hello@theafifasy.com">
-              Get in touch ↗
-            </a>
-            <div class="contact-divider"></div>
-            <p>Professional networking · Knowledge sharing · Collaboration</p>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-content">
-        <a class="brand footer-brand" href="#home">
-          <span class="brand-mark">A.</span>
-          <span class="brand-name">THEAFIFASY<span>.</span></span>
-        </a>
-        <p>Connecting Technology with Warehouse Intelligence.</p>
-        <span>© {year} TheAfifAsy. All rights reserved.</span>
+      <div class="section-grid">
+        {sections.map((section) => (
+          <a class="section-card" href={section.link}>
+            <span class="number">{section.number}</span>
+            <h3>{section.title} ↗</h3>
+            <p>{section.description}</p>
+          </a>
+        ))}
       </div>
-    </footer>
-  </body>
-</html>
+    </div>
+  </section>
+
+  <section class="latest">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <span class="section-label">KNOWLEDGE & INSIGHTS</span>
+          <h2>Latest <span>Articles.</span></h2>
+        </div>
+        <a href="/articles/">View All Articles ↗</a>
+      </div>
+
+      {latestArticles.length > 0 ? (
+        <div class="article-grid">
+          {latestArticles.map((article) => (
+            <a class="article-card" href={`/articles/${article.id}/`}>
+              <span class="category">{article.data.category}</span>
+              <h3>{article.data.title}</h3>
+              <p>{article.data.description}</p>
+              <span class="read-more">Read Article ↗</span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p>New articles coming soon.</p>
+      )}
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="container">
+      <span class="section-label">LET'S CONNECT</span>
+      <h2>Have an idea or want to <span>start a conversation?</span></h2>
+      <p>
+        Let's connect, exchange knowledge and explore possibilities.
+      </p>
+      <a class="primary-button" href="/contact/">Get in Touch ↗</a>
+    </div>
+  </section>
+</MainLayout>
 
 <style>
-  :root {
-    --navy: #101a29;
-    --navy-light: #19283b;
-    --orange: #f28b35;
-    --white: #ffffff;
-    --light: #f3f5f7;
-    --grey: #687586;
-    --dark: #172334;
-    --border: #dce1e7;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 90px;
-  }
-
-  body {
-    margin: 0;
-    color: var(--dark);
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.6;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .container {
-    width: min(1160px, calc(100% - 48px));
-    margin: 0 auto;
-  }
-
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    background: rgba(16, 26, 41, 0.97);
-    border-bottom: 1px solid rgba(255,255,255,.08);
-  }
-
-  .navigation {
-    min-height: 76px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .brand-mark {
-    display: grid;
-    place-items: center;
-    width: 37px;
-    height: 37px;
-    background: var(--orange);
-    color: var(--navy);
-    font-weight: 900;
-    font-size: 20px;
-  }
-
-  .brand-name {
-    color: white;
-    font-weight: 800;
-    letter-spacing: 2px;
-    font-size: 14px;
-  }
-
-  .brand-name span {
-    color: var(--orange);
-  }
-
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 23px;
-    color: #d2d8e0;
-    font-size: 12px;
-  }
-
-  .nav-links a:hover {
-    color: var(--orange);
-  }
-
-  .nav-links .nav-contact {
-    padding: 10px 14px;
-    color: var(--orange);
-    border: 1px solid var(--orange);
-  }
-
-  .menu-toggle {
-    display: none;
-    background: none;
-    border: 0;
-    cursor: pointer;
-  }
-
-  .menu-toggle span {
-    display: block;
-    width: 24px;
-    height: 2px;
-    margin: 5px;
-    background: white;
-  }
-
   .hero {
-    position: relative;
-    overflow: hidden;
-    background: var(--navy);
-    color: white;
-    padding: 100px 0 85px;
-  }
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #101a29;
+  color: white;
+  padding: 125px 0 115px;
+}
 
-  .hero-layout {
-    display: grid;
-    grid-template-columns: 1.1fr .9fr;
-    align-items: center;
-    gap: 65px;
-    position: relative;
-    z-index: 2;
-  }
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: -10px;
+  background-image: url("/images/warehouse-hero.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: blur(3px);
+  transform: scale(1.03);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(16, 26, 41, 0.96) 0%,
+    rgba(16, 26, 41, 0.82) 55%,
+    rgba(16, 26, 41, 0.55) 100%
+  );
+}
+
+.hero .container {
+  position: relative;
+  z-index: 1;
+}
 
   .eyebrow,
   .section-label {
-    font-size: 10px;
-    letter-spacing: 2px;
+    color: #f28b35;
+    font-size: 11px;
     font-weight: 700;
+    letter-spacing: 2px;
   }
 
-  .eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #b9c3cf;
-  }
-
-  .status-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--orange);
-  }
-
-  .hero-greeting {
-    margin: 35px 0 10px;
-    color: #c0c9d4;
-    font-size: 14px;
-  }
-
-  h1 {
-    margin: 0;
-    max-width: 680px;
-    font-size: clamp(38px, 5vw, 64px);
-    line-height: 1.12;
-    letter-spacing: -2px;
-  }
-
-  h1 span,
-  h2 span {
-    color: var(--orange);
-  }
-
-  .hero-description {
-    max-width: 530px;
+  .hero h1 {
+    max-width: 900px;
     margin: 25px 0;
-    color: #bdc7d3;
-    font-size: 15px;
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.13;
+  }
+
+  .hero h1 span,
+  h2 span {
+    color: #f28b35;
+  }
+
+  .hero p {
+    max-width: 650px;
+    color: #c5cfda;
+    font-size: 17px;
+    line-height: 1.9;
   }
 
   .hero-actions {
     display: flex;
-    gap: 12px;
     flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
   }
 
-  .button {
+  .primary-button,
+  .secondary-button {
     display: inline-block;
-    padding: 13px 19px;
-    font-size: 12px;
+    padding: 13px 20px;
+    font-size: 13px;
     font-weight: 700;
-    transition: .2s ease;
   }
 
-  .button-primary {
-    color: var(--navy);
-    background: var(--orange);
+  .primary-button {
+    background: #f28b35;
+    color: #101a29;
   }
 
-  .button-primary:hover {
-    background: #ffad62;
-  }
-
-  .button-secondary {
+  .secondary-button {
+    border: 1px solid #8793a2;
     color: white;
-    border: 1px solid #536174;
   }
 
-  .button-secondary:hover {
-    border-color: var(--orange);
-  }
-
-  .hero-footnote {
-    display: flex;
-    gap: 23px;
-    margin-top: 55px;
-    color: #8998aa;
-    font-size: 9px;
-    letter-spacing: 2px;
-  }
-
-  .hero-visual {
-    padding: 22px;
-    background: #19283b;
-    border: 1px solid #33445a;
-    box-shadow: 20px 20px 0 rgba(242,139,53,.09);
-  }
-
-  .visual-topline,
-  .visual-bottomline {
-    display: flex;
-    justify-content: space-between;
-    color: #9cabbc;
-    font-size: 9px;
-    letter-spacing: 1.5px;
-  }
-
-  .architecture {
-    margin: 25px 0;
-    padding: 22px 15px;
-    border: 1px solid #42536a;
-    text-align: center;
-  }
-
-  .architecture-label {
-    margin-bottom: 20px;
-    color: var(--orange);
-    font-size: 9px;
-    letter-spacing: 2px;
-  }
-
-  .system-box {
-    padding: 12px 8px;
-    border: 1px solid #50647d;
-    background: #22334a;
-    text-align: left;
-  }
-
-  .system-box span,
-  .system-box small {
-    display: block;
-    color: #9babbc;
-    font-size: 8px;
-  }
-
-  .system-box strong {
-    display: block;
-    margin: 4px 0;
-    color: white;
-    font-size: 18px;
-    letter-spacing: 1px;
-  }
-
-  .system-wms {
-    border-color: var(--orange);
-  }
-
-  .system-host {
-    max-width: 75%;
-    margin: auto;
-  }
-
-  .connection {
-    height: 38px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: var(--orange);
-  }
-
-  .connection span {
-    font-size: 20px;
-    line-height: 1;
-  }
-
-  .connection small {
-    font-size: 7px;
-    color: #94a3b5;
-    letter-spacing: 1px;
-  }
-
-  .system-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-
-  .architecture-bottom {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 25px;
-    color: #9babbc;
-    font-size: 8px;
-    letter-spacing: 1px;
-  }
-
-  .orange-line {
-    width: 30px;
-    height: 2px;
-    background: var(--orange);
-  }
-
-  .hero-background-text {
-    position: absolute;
-    bottom: 8px;
-    right: -30px;
-    color: rgba(255,255,255,.025);
-    font-size: clamp(40px, 8vw, 110px);
-    font-weight: 900;
-    white-space: nowrap;
-  }
-
-  .intro-section {
-    padding: 110px 0;
-    background: white;
-  }
-
-  .intro-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 90px;
-  }
-
-  .section-label {
-    color: var(--orange);
+  .explore,
+  .latest {
+    padding: 85px 0;
   }
 
   h2 {
-    margin: 12px 0;
-    font-size: clamp(30px, 4vw, 46px);
-    line-height: 1.18;
-    letter-spacing: -1.5px;
+    margin: 15px 0 30px;
+    color: #101a29;
+    font-size: clamp(28px, 4vw, 40px);
   }
 
-  .intro-copy {
-    color: var(--grey);
-    font-size: 14px;
+  .section-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 35px;
   }
 
-  .text-link {
-    display: inline-block;
-    margin-top: 15px;
-    color: var(--dark);
-    font-size: 12px;
+  .section-card,
+  .article-card {
+    display: block;
+    padding: 28px;
+    background: #f3f5f7;
+    border-top: 3px solid #f28b35;
+  }
+
+  .number,
+  .category {
+    color: #f28b35;
+    font-size: 11px;
     font-weight: 700;
-    border-bottom: 2px solid var(--orange);
-    padding-bottom: 5px;
+    letter-spacing: 1px;
   }
 
-  .pillars-section {
-    padding: 100px 0;
-    background: var(--light);
+  .section-card h3,
+  .article-card h3 {
+    margin: 18px 0 10px;
+    color: #101a29;
+  }
+
+  .section-card p,
+  .article-card p {
+    color: #687586;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .section-card:hover,
+  .article-card:hover {
+    transform: translateY(-4px);
+    transition: 0.2s ease;
   }
 
   .section-heading {
     display: flex;
     align-items: end;
     justify-content: space-between;
-    gap: 35px;
-    margin-bottom: 40px;
+    gap: 20px;
   }
 
-  .section-heading > p {
-    max-width: 350px;
-    color: var(--grey);
-    font-size: 13px;
-  }
-
-  .pillar-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
-  }
-
-  .pillar-card {
-    padding: 27px 22px;
-    min-height: 280px;
-    background: white;
-    border: 1px solid var(--border);
-    transition: transform .2s, border-color .2s;
-  }
-
-  .pillar-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--orange);
-  }
-
-  .pillar-number {
-    color: var(--orange);
-    font-size: 11px;
+  .section-heading > a,
+  .read-more {
+    color: #c76a1e;
+    font-size: 12px;
     font-weight: 700;
   }
 
-  .pillar-line {
-    width: 35px;
-    height: 2px;
-    margin: 25px 0;
-    background: var(--orange);
+  .article-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
   }
 
-  .pillar-card h3 {
-    font-size: 18px;
-    line-height: 1.3;
-  }
-
-  .pillar-card p {
-    color: var(--grey);
-    font-size: 12px;
-  }
-
-  .pillar-card a {
+  .read-more {
     display: inline-block;
-    margin-top: 12px;
-    font-size: 11px;
-    font-weight: 700;
+    margin-top: 15px;
   }
 
-  .career-section {
-    padding: 110px 0;
-    background: var(--navy);
+  .contact {
+    padding: 85px 0;
+    background: #101a29;
     color: white;
   }
 
-  .career-layout {
-    display: grid;
-    grid-template-columns: .9fr 1.1fr;
-    gap: 90px;
-    align-items: center;
-  }
-
-  .career-heading > p:not(.section-label) {
-    color: #b7c2cf;
-    font-size: 14px;
-  }
-
-  .career-panel {
-    border: 1px solid #34445a;
-    padding: 15px 28px;
-  }
-
-  .career-item {
-    display: grid;
-    grid-template-columns: 40px 1fr;
-    gap: 20px;
-    padding: 24px 0;
-    border-bottom: 1px solid #34445a;
-  }
-
-  .career-index {
-    color: var(--orange);
-    font-size: 12px;
-    font-weight: 700;
-  }
-
-  .career-item h3 {
-    margin: 0;
-    font-size: 16px;
-  }
-
-  .career-item p {
-    margin: 8px 0 0;
-    color: #aab7c6;
-    font-size: 12px;
-  }
-
-  .career-note {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 20px 0 10px;
-    color: var(--orange);
-    font-size: 11px;
-    font-weight: 700;
-  }
-
-  .career-note span {
-    color: #8c9aad;
-    font-size: 9px;
-    letter-spacing: 1px;
-  }
-
-  .portfolio-section {
-    padding: 110px 0;
-    background: white;
-  }
-
-  .expertise-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-  }
-
-  .expertise-card {
-    padding: 28px;
-    border: 1px solid var(--border);
-    transition: .2s;
-  }
-
-  .expertise-card:hover {
-    border-color: var(--orange);
-    background: #fcfcfc;
-  }
-
-  .expertise-top,
-  .expertise-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: var(--grey);
-    font-size: 9px;
-    letter-spacing: 1px;
-  }
-
-  .expertise-code {
-    color: var(--orange);
-    font-size: 16px;
-    font-weight: 800;
-  }
-
-  .expertise-card h3 {
-    margin: 28px 0 10px;
-    font-size: 20px;
-  }
-
-  .expertise-card p {
-    min-height: 60px;
-    color: var(--grey);
-    font-size: 13px;
-  }
-
-  .expertise-bottom {
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-  }
-
-  .expertise-bottom span:last-child {
-    color: var(--orange);
-    font-size: 17px;
-  }
-
-  .portfolio-note {
-    display: flex;
-    align-items: start;
-    gap: 15px;
-    margin-top: 25px;
-    padding: 18px;
-    background: var(--light);
-  }
-
-  .note-icon {
-    display: grid;
-    place-items: center;
-    min-width: 22px;
-    height: 22px;
-    border: 1px solid var(--orange);
-    color: var(--orange);
-    font-weight: 700;
-  }
-
-  .portfolio-note p {
-    margin: 0;
-    color: var(--grey);
-    font-size: 11px;
-  }
-
-  .knowledge-section {
-    padding: 110px 0;
-    background: var(--light);
-  }
-
-  .knowledge-layout {
-    display: grid;
-    grid-template-columns: .9fr 1.1fr;
-    gap: 80px;
-    align-items: center;
-  }
-
-  .knowledge-description {
-    max-width: 450px;
-    margin-bottom: 28px;
-    color: var(--grey);
-    font-size: 14px;
-  }
-
-  .knowledge-topics {
-    border-top: 1px solid var(--border);
-  }
-
-  .topic-item {
-    display: grid;
-    grid-template-columns: 35px 1fr 20px;
-    align-items: center;
-    gap: 15px;
-    padding: 19px 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .topic-item > span {
-    color: var(--orange);
-    font-size: 11px;
-  }
-
-  .topic-item h3 {
-    margin: 0;
-    font-size: 15px;
-  }
-
-  .topic-item p {
-    margin: 3px 0 0;
-    color: var(--grey);
-    font-size: 11px;
-  }
-
-  .life-section {
-    padding: 110px 0;
-    background: white;
-  }
-
-  .life-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 70px;
-    align-items: center;
-  }
-
-  .life-content > p:not(.section-label) {
-    color: var(--grey);
-    font-size: 14px;
-  }
-
-  .life-visual {
-    min-height: 340px;
-    padding: 15px;
-    background: #dce3e8;
-  }
-
-  .life-visual-inner {
-    display: flex;
-    min-height: 310px;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 30px;
-    background: linear-gradient(135deg, #1c3441, #354f55);
+  .contact h2 {
+    max-width: 750px;
     color: white;
   }
 
-  .life-visual-inner > span,
-  .life-visual-inner small {
-    color: #c4d0d0;
-    font-size: 9px;
-    letter-spacing: 2px;
+  .contact p {
+    margin-bottom: 30px;
+    color: #c5cfda;
   }
 
-  .life-visual-inner strong {
-    font-size: clamp(35px, 4vw, 52px);
-    line-height: 1.1;
-  }
-
-  .life-symbol {
-    color: var(--orange);
-    font-size: 36px;
-  }
-
-  .contact-section {
-    padding: 100px 0;
-    background: var(--navy);
-    color: white;
-  }
-
-  .contact-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-  }
-
-  .contact-layout > div:first-child > p:not(.section-label) {
-    max-width: 440px;
-    color: #b7c2cf;
-    font-size: 14px;
-  }
-
-  .contact-card {
-    padding: 30px;
-    border: 1px solid #46566a;
-    background: #19283b;
-  }
-
-  .contact-card > span {
-    color: #aebaca;
-    font-size: 9px;
-    letter-spacing: 1px;
-  }
-
-  .contact-email {
-    display: block;
-    margin: 20px 0;
-    color: var(--orange);
-    font-size: 27px;
-    font-weight: 700;
-  }
-
-  .contact-divider {
-    height: 1px;
-    background: #425168;
-  }
-
-  .contact-card p {
-    color: #b0bdcb;
-    font-size: 11px;
-  }
-
-  .site-footer {
-    padding: 25px 0;
-    background: #0b1420;
-    color: #9aa8b8;
-  }
-
-  .footer-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-  }
-
-  .footer-content p,
-  .footer-content > span {
-    font-size: 10px;
-  }
-
-  .footer-brand .brand-name {
-    font-size: 11px;
-  }
-
-  @media (max-width: 950px) {
-    .nav-links {
-      gap: 13px;
-      font-size: 10px;
-    }
-
-    .hero-layout,
-    .career-layout,
-    .knowledge-layout,
-    .life-layout,
-    .contact-layout {
-      gap: 40px;
-    }
-
-    .pillar-grid {
+  @media (max-width: 850px) {
+    .section-grid {
       grid-template-columns: repeat(2, 1fr);
     }
+
+    .article-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
-  @media (max-width: 700px) {
-    .container {
-      width: min(100% - 36px, 550px);
-    }
-
-    .navigation {
-      min-height: 68px;
-    }
-
-    .menu-toggle {
-      display: block;
-    }
-
-    .nav-links {
-      display: none;
-      position: absolute;
-      top: 68px;
-      left: 0;
-      right: 0;
-      padding: 22px;
-      flex-direction: column;
-      align-items: stretch;
-      background: var(--navy);
-      border-top: 1px solid #34445a;
-      font-size: 13px;
-    }
-
-    .nav-links.open {
-      display: flex;
-    }
-
+  @media (max-width: 550px) {
     .hero {
-      padding: 70px 0;
+      padding: 85px 0;
     }
 
-    .hero-layout,
-    .intro-layout,
-    .career-layout,
-    .knowledge-layout,
-    .life-layout,
-    .contact-layout {
+    .section-grid {
       grid-template-columns: 1fr;
-      gap: 40px;
-    }
-
-    h1 {
-      font-size: 43px;
-    }
-
-    .hero-visual {
-      padding: 15px;
-    }
-
-    .intro-section,
-    .pillars-section,
-    .career-section,
-    .portfolio-section,
-    .knowledge-section,
-    .life-section,
-    .contact-section {
-      padding: 75px 0;
     }
 
     .section-heading {
-      display: block;
-    }
-
-    .pillar-grid,
-    .expertise-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .pillar-card {
-      min-height: auto;
-    }
-
-    .career-panel {
-      padding: 10px 18px;
-    }
-
-    .footer-content {
-      flex-direction: column;
       align-items: flex-start;
-    }
-  }
-    /* LATEST ARTICLES */
-
-  .latest-articles {
-    margin-top: 75px;
-    padding-top: 45px;
-    border-top: 1px solid var(--border);
-  }
-
-  .latest-articles-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    gap: 25px;
-    margin-bottom: 30px;
-  }
-
-  .latest-articles-heading h3 {
-    margin: 10px 0 0;
-    font-size: clamp(24px, 3vw, 32px);
-  }
-
-  .latest-articles-heading h3 span {
-    color: var(--orange);
-  }
-
-  .latest-articles-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-  }
-
-  .latest-article-card {
-    display: flex;
-    flex-direction: column;
-    min-height: 270px;
-    padding: 24px;
-    background: white;
-    border: 1px solid var(--border);
-    transition: .2s ease;
-  }
-
-  .latest-article-card:hover {
-    border-color: var(--orange);
-    transform: translateY(-4px);
-  }
-
-  .latest-article-top {
-    display: flex;
-    justify-content: space-between;
-    color: var(--grey);
-    font-size: 9px;
-    letter-spacing: 1px;
-  }
-
-  .latest-article-top span:last-child {
-    color: var(--orange);
-    font-size: 16px;
-  }
-
-  .latest-article-category {
-    margin: 25px 0 8px;
-    color: var(--orange);
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-
-  .latest-article-card h3 {
-    margin: 0;
-    font-size: 19px;
-    line-height: 1.35;
-  }
-
-  .latest-article-card h3 a:hover {
-    color: var(--orange);
-  }
-
-  .latest-article-description {
-    color: var(--grey);
-    font-size: 12px;
-  }
-
-  .latest-article-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-top: auto;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-  }
-
-  .latest-article-bottom time {
-    color: var(--grey);
-    font-size: 10px;
-  }
-
-  .latest-article-bottom a {
-    color: var(--dark);
-    font-size: 10px;
-    font-weight: 700;
-  }
-
-  .latest-article-bottom a:hover {
-    color: var(--orange);
-  }
-
-  .no-articles {
-    color: var(--grey);
-    font-size: 13px;
-  }
-
-  @media (max-width: 950px) {
-    .latest-articles-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (max-width: 700px) {
-    .latest-articles-heading {
-      display: block;
-    }
-
-    .latest-articles-heading > a {
-      margin-top: 15px;
-    }
-
-    .latest-articles-grid {
-      grid-template-columns: 1fr;
+      flex-direction: column;
     }
   }
 </style>
-
-<script>
-  const menuToggle = document.querySelector(".menu-toggle");
-  const navLinks = document.querySelector(".nav-links");
-
-  if (menuToggle && navLinks) {
-    menuToggle.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-      });
-    });
-  }
-</script>

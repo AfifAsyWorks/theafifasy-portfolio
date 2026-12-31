@@ -1,0 +1,86 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+---
+
+<MainLayout
+  title="About | TheAfifAsy"
+  description="Learn more about TheAfifAsy and the journey behind warehouse technology and automation."
+>
+  <section class="about-hero">
+    <div class="container">
+      <span class="section-label">ABOUT ME</span>
+      <h1>Connecting Technology with <span>Real-World Operations.</span></h1>
+
+      <p>
+        I'm a software project manager focused on warehouse automation
+        and supply chain technology. My work brings together people,
+        processes and systems to turn complex operational requirements
+        into practical technology solutions.
+      </p>
+    </div>
+  </section>
+
+  <section class="about-content">
+    <div class="container">
+      <h2>My Professional Focus</h2>
+      <p>
+        I work across warehouse management, execution and control systems,
+        including WMS, WES, WCS and system integration.
+      </p>
+
+      <h2>Why TheAfifAsy?</h2>
+      <p>
+        This is my personal digital space to share professional experiences,
+        technical knowledge, lessons learned and life beyond work.
+      </p>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .about-hero {
+    background: #101a29;
+    color: white;
+    padding: 110px 0 90px;
+  }
+
+  .section-label {
+    color: #f28b35;
+    letter-spacing: 2px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  h1 {
+    max-width: 850px;
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.15;
+    margin: 25px 0;
+  }
+
+  h1 span {
+    color: #f28b35;
+  }
+
+  .about-hero p {
+    max-width: 700px;
+    color: #c5cfda;
+    font-size: 17px;
+    line-height: 1.9;
+  }
+
+  .about-content {
+    padding: 80px 0;
+  }
+
+  .about-content h2 {
+    margin-top: 35px;
+    color: #101a29;
+  }
+
+  .about-content p {
+    max-width: 750px;
+    color: #687586;
+    line-height: 1.9;
+  }
+</style>

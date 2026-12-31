@@ -1,0 +1,173 @@
+
+<header class="site-header">
+  <div class="container navigation">
+    <a class="brand" href="/">
+      <span class="brand-mark">A.</span>
+      <span class="brand-name">THEAFIFASY<span>.</span></span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      aria-label="Toggle navigation"
+      aria-expanded="false"
+      aria-controls="main-menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav id="main-menu" class="nav-links">
+      <a href="/">Home</a>
+      <a href="/about/">About</a>
+      <a href="/career/">Career</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/articles/">Knowledge</a>
+      <a href="/life/">Life</a>
+      <a class="nav-contact" href="/contact/">Let's Connect ↗</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(16, 26, 41, 0.97);
+    border-bottom: 1px solid #34445a;
+  }
+
+  .container {
+    width: min(1160px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .navigation {
+    display: flex;
+    min-height: 76px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    text-decoration: none;
+  }
+
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    background: #f28b35;
+    color: #101a29;
+    font-weight: 800;
+  }
+
+  .brand-name {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .brand-name span {
+    color: #f28b35;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    color: #d0d7e0;
+    font-size: 11px;
+  }
+
+  .nav-links a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .nav-links a:hover {
+    color: #f28b35;
+  }
+
+  .nav-links .nav-contact {
+    padding: 10px 14px;
+    color: #f28b35;
+    border: 1px solid #f28b35;
+  }
+
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    margin: 5px;
+    background: white;
+  }
+
+  @media (max-width: 950px) {
+    .nav-links {
+      gap: 13px;
+      font-size: 10px;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .navigation {
+      min-height: 68px;
+    }
+
+    .menu-toggle {
+      display: block;
+    }
+
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 68px;
+      left: 0;
+      right: 0;
+      padding: 22px;
+      flex-direction: column;
+      align-items: stretch;
+      background: #101a29;
+      border-top: 1px solid #34445a;
+      font-size: 13px;
+    }
+
+    .nav-links.open {
+      display: flex;
+    }
+  }
+</style>
+
+<script>
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navLinks = document.querySelector(".nav-links");
+
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+</script>
