@@ -1,0 +1,113 @@
+
+---
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const articles = await getCollection(
+    "articles",
+    ({ data }) => !data.draft
+  );
+
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{article.data.title} | TheAfifAsy</title>
+    <meta name="description" content={article.data.description} />
+  </head>
+
+  <body>
+    <main>
+      <a href="/articles/">← All Articles</a>
+
+      <header>
+        <p>{article.data.category}</p>
+        <h1>{article.data.title}</h1>
+        <p>{article.data.description}</p>
+        <time datetime={article.data.pubDate.toISOString()}>
+          {article.data.pubDate.toLocaleDateString("en-MY", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          })}
+        </time>
+      </header>
+
+      <article class="content">
+        <Content />
+      </article>
+
+      <footer>
+        <a href="/articles/">← Back to Knowledge & Insights</a>
+      </footer>
+    </main>
+  </body>
+</html>
+
+<style>
+  body {
+    margin: 0;
+    background: #0b1220;
+    color: #e5e7eb;
+    font-family: Arial, sans-serif;
+    line-height: 1.8;
+  }
+
+  main {
+    width: min(760px, 88%);
+    margin: 60px auto;
+  }
+
+  a {
+    color: #f59e0b;
+    text-decoration: none;
+  }
+
+  header {
+    margin: 60px 0 45px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #293449;
+  }
+
+  header > p:first-child {
+    color: #f59e0b;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+  }
+
+  h1 {
+    font-size: clamp(2.3rem, 6vw, 3.5rem);
+    line-height: 1.2;
+  }
+
+  time {
+    color: #94a3b8;
+    font-size: 0.9rem;
+  }
+
+  .content h2,
+  .content h3 {
+    margin-top: 2em;
+  }
+
+  .content a {
+    text-decoration: underline;
+  }
+
+  footer {
+    margin-top: 60px;
+    padding-top: 25px;
+    border-top: 1px solid #293449;
+  }
+</style>
